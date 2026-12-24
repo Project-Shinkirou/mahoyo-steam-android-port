@@ -1,0 +1,1 @@
+[{"schema":"roukaku.user_input_sequence.v1","session":"game","sequence":1,"tick":3,"event":{"type":"keyboard","physical_key":"Enter","logical_key":"Enter","state":"pressed","repeat":false}},{"schema":"roukaku.user_input_sequence.v1","session":"game","sequence":2,"tick":4,"event":{"type":"keyboard","physical_key":"Enter","logical_key":"Enter","state":"released","repeat":false}}]

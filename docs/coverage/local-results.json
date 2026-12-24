@@ -1,0 +1,179 @@
+{
+  "upstream": "7d7ec7c0f11e0f2f6a7c6244778379d753c7c2a9",
+  "corekit": "dc28addb5802cf48f99a1b5345bc10c70a90a5bb",
+  "packages": {
+    "mahoyo-0.2.0-arm64-v8a.zip": {
+      "sha256": "32e08decd37c00c17690565530f94eafcd02dc86a901de1a025b0c50f05cd584",
+      "bytes": 26615137,
+      "target": "aarch64-linux-android"
+    },
+    "mahoyo-0.2.0-linux.zip": {
+      "sha256": "a970c8515fd6b8de5a135deb79f48368a887fe1c873bc0139f116aa4ca2b45bb",
+      "bytes": 21412951,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "mahoyo-0.2.0-win.zip": {
+      "sha256": "1326a0730af5456e6b500707e0420765798fa02ef055158068a947a3b9f2fc61",
+      "bytes": 29918452,
+      "target": "x86_64-pc-windows-msvc"
+    },
+    "mahoyo-0.2.0-x86_64.zip": {
+      "sha256": "efd2baba785bd61bdb02b0c165366fbcfd5942e69519685fe3bd47176894c2ee",
+      "bytes": 27052496,
+      "target": "x86_64-linux-android"
+    }
+  },
+  "windows_install": [
+    "preview 1326a0730af5456e6b500707e0420765798fa02ef055158068a947a3b9f2fc61",
+    "Installed and reverified shinki.emu.mahoyo 0.2.0"
+  ],
+  "windows_manager": {
+    "schema": "shinki.emu.headless_run.v1",
+    "abi": "shinki.emu.native.c.v4",
+    "clock": "60hz_host_observation_native_owned_game_time",
+    "audio_device": "nullaudiodevice",
+    "presented_samples": 150,
+    "acquired_frames": 298,
+    "consumed_input_messages": 2,
+    "final_pixel_hash": "sha256:4bf89b3534d1dcaf97691a98fc7aec24af5669b3f23ce6904383504c0fdc77d3",
+    "captures": [
+      {
+        "id": "frame-000001",
+        "sample": 1,
+        "path": "frame-000001.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:35dcf6cb9550aeabe7f00b126813d52e6f5e54dae5d6523ea9ac5b9a0c5657fb",
+        "png_hash": "sha256:e6b732ad96571861c89f4b673cb9d7bf41ac8a993fc839674541f359af2401ab",
+        "comparison": null
+      },
+      {
+        "id": "frame-000045",
+        "sample": 45,
+        "path": "frame-000045.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:4bf89b3534d1dcaf97691a98fc7aec24af5669b3f23ce6904383504c0fdc77d3",
+        "png_hash": "sha256:59d1685b2b540d494fb4e702fc6dd1359e9f71acc24608cf7fbca7e64ced1203",
+        "comparison": null
+      },
+      {
+        "id": "frame-000090",
+        "sample": 90,
+        "path": "frame-000090.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:4bf89b3534d1dcaf97691a98fc7aec24af5669b3f23ce6904383504c0fdc77d3",
+        "png_hash": "sha256:59d1685b2b540d494fb4e702fc6dd1359e9f71acc24608cf7fbca7e64ced1203",
+        "comparison": null
+      },
+      {
+        "id": "frame-000150",
+        "sample": 150,
+        "path": "frame-000150.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:4bf89b3534d1dcaf97691a98fc7aec24af5669b3f23ce6904383504c0fdc77d3",
+        "png_hash": "sha256:59d1685b2b540d494fb4e702fc6dd1359e9f71acc24608cf7fbca7e64ced1203",
+        "comparison": null
+      }
+    ]
+  },
+  "linux_opening_fixture": {
+    "schema": "shinki.emu.headless_run.v1",
+    "abi": "shinki.emu.native.c.v4",
+    "clock": "60hz_host_observation_native_owned_game_time",
+    "audio_device": "nullaudiodevice",
+    "presented_samples": 125,
+    "acquired_frames": 250,
+    "consumed_input_messages": 2,
+    "final_pixel_hash": "sha256:2529d41452f7b9fcebc3e02fe39d3fa9f47a722d7d85dcad56a8e773726035f8",
+    "captures": [
+      {
+        "id": "frame-000001",
+        "sample": 1,
+        "path": "frame-000001.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:29ca5f9507d4d7ba032dfaf0882fee200e5f6c9b95da3d987ee2a4142a23ab9d",
+        "png_hash": "sha256:39d677327be9bfee06df1857c4af9359c107189157be4cb2a470d2e597df2f7f",
+        "comparison": null
+      },
+      {
+        "id": "frame-000050",
+        "sample": 50,
+        "path": "frame-000050.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:2529d41452f7b9fcebc3e02fe39d3fa9f47a722d7d85dcad56a8e773726035f8",
+        "png_hash": "sha256:e93ba78373efaae175e7ab689fb51f900f7fbeda48e4bb59aa6d8788df573326",
+        "comparison": null
+      },
+      {
+        "id": "frame-000125",
+        "sample": 125,
+        "path": "frame-000125.png",
+        "width": 1920,
+        "height": 1080,
+        "pixel_hash": "sha256:2529d41452f7b9fcebc3e02fe39d3fa9f47a722d7d85dcad56a8e773726035f8",
+        "png_hash": "sha256:e93ba78373efaae175e7ab689fb51f900f7fbeda48e4bb59aa6d8788df573326",
+        "comparison": null
+      }
+    ]
+  },
+  "linux_abi_real_directory": "frames=145 samples=691200 peak=0.24987",
+  "windows_opening": [
+    "movie lit pixels=2073260",
+    "skip requested",
+    "\"1_2.chs\" 852 waits=259 movieTicks=67 pcm=4473600 peak=1"
+  ],
+  "linux_opening": [
+    "movie lit pixels=2072810",
+    "skip requested",
+    "\"1_2.chs\" 852 waits=257 movieTicks=67 pcm=4464000 peak=1"
+  ],
+  "save_reload": [
+    "zh-Hans restored \"1_0.chs\" pc=1844 pcm=124800",
+    "zh-Hant restored \"1_0.chs\" pc=1844 pcm=124800",
+    "en restored \"1_0.chs\" pc=1844 pcm=134400",
+    "ja restored \"1_0.chs\" pc=1844 pcm=124800"
+  ],
+  "android": "build only, ADB unauthorized",
+  "fork_recheck": {
+    "upstream": "efbf9a3f7fa74abbc8e47c686d0397bcd49fe368",
+    "scope": "Windows x64 Steam 1.1 reduced opening fixture only",
+    "sha256": "2878272fcb79c09f5fc4ed224d890b2528fe7e27c6179bd2bb1f4f43d1655482",
+    "manager": {
+      "schema": "shinki.emu.headless_run.v1",
+      "abi": "shinki.emu.native.c.v4",
+      "clock": "60hz_host_observation_native_owned_game_time",
+      "audio_device": "nullaudiodevice",
+      "presented_samples": 95,
+      "acquired_frames": 190,
+      "consumed_input_messages": 2,
+      "final_pixel_hash": "sha256:4bf89b3534d1dcaf97691a98fc7aec24af5669b3f23ce6904383504c0fdc77d3",
+      "captures": [
+        {
+          "id": "frame-000001",
+          "sample": 1,
+          "path": "frame-000001.png",
+          "width": 1920,
+          "height": 1080,
+          "pixel_hash": "sha256:35dcf6cb9550aeabe7f00b126813d52e6f5e54dae5d6523ea9ac5b9a0c5657fb",
+          "png_hash": "sha256:e6b732ad96571861c89f4b673cb9d7bf41ac8a993fc839674541f359af2401ab",
+          "comparison": null
+        },
+        {
+          "id": "frame-000095",
+          "sample": 95,
+          "path": "frame-000095.png",
+          "width": 1920,
+          "height": 1080,
+          "pixel_hash": "sha256:4bf89b3534d1dcaf97691a98fc7aec24af5669b3f23ce6904383504c0fdc77d3",
+          "png_hash": "sha256:59d1685b2b540d494fb4e702fc6dd1359e9f71acc24608cf7fbca7e64ced1203",
+          "comparison": null
+        }
+      ]
+    }
+  }
+}
