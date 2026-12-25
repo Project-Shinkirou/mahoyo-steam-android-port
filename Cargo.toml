@@ -1,0 +1,17 @@
+[package]
+name = "shinki-emu-mahoyo"
+version = "0.2.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-only"
+repository = "https://github.com/Project-Shinkirou/shinki-emu-mahoyo"
+
+[lib]
+path = "shinki/producer.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+mahoyo-media = { path = "shinki/media" }
+
+[build-dependencies]
+shinki-emu-build = { git = "https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit", rev = "dc28addb5802cf48f99a1b5345bc10c70a90a5bb" }

@@ -23,6 +23,4 @@ try {
         Copy-Item -LiteralPath "$angle/$name" -Destination build/win/
     }
     Copy-Item -Path ../CoreKit-gles/Assets/Fonts/*.ttf -Destination build/win/
-    python shinki/package.py win
-    python shinki/check_packages.py
 } finally { Pop-Location }

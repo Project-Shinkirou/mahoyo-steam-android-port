@@ -32,3 +32,5 @@ __pycache__/
 *.log
 
 /dependencies/vcpkg_installed/
+
+/target/

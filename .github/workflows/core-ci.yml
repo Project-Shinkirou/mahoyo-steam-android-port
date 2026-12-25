@@ -1,0 +1,33 @@
+name: Mahoyo Android candidate
+on:
+  pull_request:
+    branches: [shinki]
+    paths-ignore: ['docs/**', '**/*.md']
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        description: Android target to validate
+        options: [aarch64-linux-android, x86_64-linux-android]
+        default: aarch64-linux-android
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mahoyo-candidate-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  candidate:
+    if: github.repository == 'Project-Shinkirou/shinki-emu-mahoyo'
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@75a344142dff795d7978b09b820eb8bed7922f78
+    with:
+      corekit-rev: 75a344142dff795d7978b09b820eb8bed7922f78
+      runner: ubuntu-24.04
+      target: ${{ inputs.target || 'aarch64-linux-android' }}
+      platform-setup: true
+      candidate-only: true
+      mode: standalone
+      producer: shinki-emu-mahoyo
+      plugin-id: shinki.emu.mahoyo

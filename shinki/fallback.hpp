@@ -21,7 +21,11 @@ inline fs::path fontDirectory() {
   Dl_info info{};
   if (!dladdr((void *)&fontDirectory, &info))
     throw std::runtime_error("Core location");
+#ifdef MAHOYO_CORE_RESOURCES
+  return fs::path(info.dli_fname).parent_path() / "Resources";
+#else
   return fs::path(info.dli_fname).parent_path();
+#endif
 #endif
 }
 inline Buffer fontData(const fs::path &p) {

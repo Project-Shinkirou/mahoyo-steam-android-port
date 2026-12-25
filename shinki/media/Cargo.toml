@@ -3,9 +3,10 @@ name="mahoyo-media"
 version="0.2.0"
 edition="2024"
 publish=false
+license="GPL-3.0-only"
 
 [lib]
-crate-type=["cdylib"]
+crate-type=["cdylib", "rlib"]
 
 [dependencies]
 swash = "=0.2.11"
