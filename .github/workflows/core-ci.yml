@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   plan:
-    if: github.repository == 'Project-Shinkirou/shinki-emu-mahoyo' && !github.event.deleted
+    if: github.repository == 'Project-Shinkirou/mahoyo-steam-android-port' && !github.event.deleted
     runs-on: ubuntu-24.04
     outputs:
       targets: ${{ steps.inventory.outputs.targets }}
@@ -45,7 +45,7 @@ jobs:
       platform-setup: true
       mode: standalone
       producer: shinki-emu-mahoyo
-      plugin-id: shinki.emu.mahoyo
+      plugin-id: mahoyo-steam-android-port
       attribution: .shinki/release-attribution.json
       upload: ${{ github.event_name != 'pull_request' }}
   publish:
@@ -57,7 +57,7 @@ jobs:
     uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@556cf2803f208d3401d52eed418ab91c7135a742
     with:
       corekit-rev: 556cf2803f208d3401d52eed418ab91c7135a742
-      plugin-id: shinki.emu.mahoyo
+      plugin-id: mahoyo-steam-android-port
       targets: ${{ needs.plan.outputs.targets }}
       attribution: .shinki/release-attribution.json
-      artifact-pattern: standalone-shinki.emu.mahoyo-*
+      artifact-pattern: standalone-mahoyo-steam-android-port-*

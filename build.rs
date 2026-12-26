@@ -75,7 +75,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("cargo:rustc-cdylib-link-arg=-l{lib}");
     }
     println!("cargo:rustc-cdylib-link-arg=-Wl,--no-undefined");
-    let mut report = CoreBuildManifest::new("shinki.emu.mahoyo", "rust-cdylib")?;
+    let mut report = CoreBuildManifest::new("mahoyo-steam-android-port", "rust-cdylib")?;
     let asset = |path: &Path, dest: String| -> std::io::Result<BuildAsset> {
         Ok(BuildAsset {
             source: path.canonicalize()?,

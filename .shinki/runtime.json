@@ -1,1 +1,1 @@
-{"display_name":"Mahoyo","android_context":"optional","implementations":[{"plugin_id":"shinki.emu.mahoyo","family_id":"hunex-gge"}]}
+{"display_name":"Mahoyo","android_context":"optional","implementations":[{"plugin_id":"mahoyo-steam-android-port","family_id":"hunex-gge"}]}
