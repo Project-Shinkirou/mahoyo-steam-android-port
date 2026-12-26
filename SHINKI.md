@@ -1,6 +1,6 @@
 # Mahoyo 0.2.0 本地开发版
 
-引擎族为 HUNEX General Game Engine（`hunex-gge`），实现为 Mahoyo（`shinki.emu.mahoyo`）。目标为 Steam 1.1 的《魔法使之夜》。Switch 游戏数据仍归 knife 路线。
+引擎族为 HUNEX General Game Engine（`hunex-gge`），实现为 Mahoyo（`mahoyo-steam-android-port`）。目标为 Steam 1.1 的《魔法使之夜》。Switch 游戏数据仍归 knife 路线。
 
 ## 使用
 

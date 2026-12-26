@@ -4,7 +4,7 @@ version = "0.2.0"
 edition = "2024"
 publish = false
 license = "GPL-3.0-only"
-repository = "https://github.com/Project-Shinkirou/shinki-emu-mahoyo"
+repository = "https://github.com/Project-Shinkirou/mahoyo-steam-android-port"
 
 [lib]
 path = "shinki/producer.rs"
