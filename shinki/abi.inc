@@ -31,7 +31,7 @@ int describe(ShinkiEmuDescriptor *d, E *) {
   *d = {{sizeof(*d), 4},
         bytes("hunex-gge"),
         bytes("mahoyo-steam-android-port"),
-        bytes("0.2.0"),
+        bytes("0.6.16-shinki-2"),
         shinki_cpu_behavior,
         formats,
         1,

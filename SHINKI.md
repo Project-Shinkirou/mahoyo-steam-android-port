@@ -1,4 +1,4 @@
-# Mahoyo 0.2.0 本地开发版
+# Mahoyo 0.6.16-shinki-2 候选版
 
 引擎族为 HUNEX General Game Engine（`hunex-gge`），实现为 Mahoyo（`mahoyo-steam-android-port`）。目标为 Steam 1.1 的《魔法使之夜》。Switch 游戏数据仍归 knife 路线。
 
@@ -24,7 +24,7 @@
 
 原项目的 CMake、Android 工程、runtime 和工具保持原样。单独在 shinki 目录配置 CMake。运行时、VM、存档、图像解码和演出状态来自 [上游 efbf9a3](https://github.com/david419kr/mahoyo-steam-android-port/tree/efbf9a3f7fa74abbc8e47c686d0397bcd49fe368)。构建时直接提取原 Java 中的 GLSL。影片着色器将 Android 外部纹理改成二维纹理，保留原来的 RGB 输出逻辑。
 
-[CoreKit dc28add](https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit/commit/dc28addb5802cf48f99a1b5345bc10c70a90a5bb) 提供服务查询、帧池、EGL 上下文、纹理、shader、音频解码和 Windows 视频工作线程。原版素材从 HFA 读取，音频混合到宿主提供的 48 kHz 双声道 PCM 接口。Windows 大跨度跳转由 Media Foundation 定位 SDK 暂存的文件。Linux 使用系统 FFmpeg，Android 使用 MediaCodec。最终提交的是 GLES 读回的 CPU 帧。
+[CoreKit dc28add](https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit/commit/dc28addb5802cf48f99a1b5345bc10c70a90a5bb) 提供服务查询、帧池、EGL 上下文、纹理、shader、音频解码和 Windows 视频工作线程。原版素材从 HFA 读取，音频混合到宿主提供的 48 kHz 双声道 PCM 接口。Windows 大跨度跳转由 Media Foundation 定位 SDK 暂存的文件。Linux 发布构建使用静态 FFmpeg，Android 使用 MediaCodec。最终提交的是 GLES 读回的 CPU 帧。
 
 ## 本地构建
 
@@ -35,9 +35,16 @@
 - Android 使用 PowerShell 7 和 NDK r30，先安装 aarch64-linux-android 与 x86_64-linux-android 两个 Rust 目标，再运行 `./shinki/build-android.ps1 -Ndk <NDK 根目录>`。API 28+。候选库直接链接原版 C++ 运行时和 Rust 媒体绑定。
 - Android 原始 APK 保留自己的 Activity 和 Java UI。ShinkiEMU 的原生核心在宿主中离屏绘制，未将完整 Android Activity 打入 ZIP。
 
-## Android 候选构建
+## CoreKit 候选构建
 
-[候选工作流](.github/workflows/core-ci.yml) 在指向 shinki 的 PR 上检查 arm64-v8a，手动运行可选 arm64-v8a 或 x86_64。使用只读权限，执行原项目的 VM 行为测试并通过 CoreKit 校验 Cargo 实际产物、资源和许可证依赖闭包。工作流不生成可分发包，不上传产物，不创建发布。仓库名与插件 ID 沿用本地适配名称，未分配上游发行序号。首次公开分发前须审核归属、注册生产者并确认发布身份。
+[工作流](.github/workflows/core-ci.yml) 的 PR 只检查 Android ARM64。手动候选构建和正式 tag 共享 Windows x64 MSVC、Linux x64 GNU、Android ARM64 和 x86_64 清单。候选验证后才允许通过已审核标签发布。固定的 CoreKit 工作流版本与 Rust SDK 依赖分别记录在工作流和 Cargo.lock。
+
+Windows 需 x64 MSVC 开发环境、Python 3、CMake 和 Ninja。Linux 需 GLVND 的 EGL/GLES 开发库、C++17、Python 3.12+、make、nasm、CMake 和 Ninja。设置 MAHOYO_COREKIT 后，在对应宿主中运行下面相应的一条命令。CoreKit 随后根据 Cargo 消息和依赖闭包执行统一打包和验证。
+
+```sh
+python .shinki/core-ci.py --target x86_64-pc-windows-msvc --mode standalone --out build/windows
+python3 .shinki/core-ci.py --target x86_64-unknown-linux-gnu --mode standalone --out build/linux-input
+```
 
 本地设置 MAHOYO_COREKIT 指向与工作流 corekit-rev 相同的检出，ANDROID_NDK_HOME 指向 NDK 30.0.16248370。Windows 上运行 shinki/build-android.ps1。Linux 上使用 CoreKit 的 Android 工具链设置后，运行以下命令。
 

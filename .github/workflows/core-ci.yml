@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       targets: ${{ steps.inventory.outputs.targets }}
+      matrix: ${{ steps.inventory.outputs.matrix }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -28,19 +29,19 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             git merge-base --is-ancestor HEAD refs/remotes/origin/shinki
-            test "$GITHUB_REF_NAME" = "0.6.17-shinki-$(jq -r .release_sequence .shinki/release-attribution.json)"
+            git merge-base --is-ancestor 7d7ec7c0f11e0f2f6a7c6244778379d753c7c2a9 "$(jq -r .upstream_identity.commit .shinki/release-attribution.json)"
+            test "$GITHUB_REF_NAME" = "0.6.16-shinki-$(jq -r .release_sequence .shinki/release-attribution.json)"
           fi
           python .shinki/core-ci.py --inventory >> "$GITHUB_OUTPUT"
   stage:
     needs: plan
     strategy:
       fail-fast: false
-      matrix:
-        target: ${{ fromJSON(needs.plan.outputs.targets) }}
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@556cf2803f208d3401d52eed418ab91c7135a742
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@323749bd1df7ea3bd613d2ec575493eaefe4b700
     with:
-      corekit-rev: 556cf2803f208d3401d52eed418ab91c7135a742
-      runner: ubuntu-24.04
+      corekit-rev: 323749bd1df7ea3bd613d2ec575493eaefe4b700
+      runner: ${{ matrix.runner }}
       target: ${{ matrix.target }}
       platform-setup: true
       mode: standalone
@@ -54,9 +55,9 @@ jobs:
     permissions:
       contents: write
       actions: read
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@556cf2803f208d3401d52eed418ab91c7135a742
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@323749bd1df7ea3bd613d2ec575493eaefe4b700
     with:
-      corekit-rev: 556cf2803f208d3401d52eed418ab91c7135a742
+      corekit-rev: 323749bd1df7ea3bd613d2ec575493eaefe4b700
       plugin-id: mahoyo-steam-android-port
       targets: ${{ needs.plan.outputs.targets }}
       attribution: .shinki/release-attribution.json

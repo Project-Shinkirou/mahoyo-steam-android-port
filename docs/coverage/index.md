@@ -38,3 +38,12 @@ Linux 最终影片联测也已完成。在完整 Steam 目录经过 257 次等�
 ## 组织 fork 首次推送前复验
 
 fork 的上游基线已快进至 efbf9a3f7fa74abbc8e47c686d0397bcd49fe368。重新构建 Windows x64 ZIP，并通过 Manager headless 对 Steam 1.1 缩减开场样本执行 95 次呈现、190 次取帧和两条键盘事件。显式指定 nullaudiodevice。标题与首段中文对白图像已核对，末帧哈希与 7d7ec7c 基线一致。未在这个新基线上重跑其他平台或验证 Steam 1.2。
+
+
+## 0.6.16-shinki-2 跨平台候选
+
+上游提交 efbf9a3，最近稳定标签 v0.6.16。维护范围为 Cargo/CMake 产物、平台依赖及 CoreKit 发布矩阵。VM、游戏判定、存档、输入顺序与时钟保持原样。GLES 在核心内部合成，向 Manager 提交 CPU 帧。未增加场景提交、内部渲染分辨率、分素材超分、字幕或替换接口。上表旧包测试不可替代此版验收。
+
+Windows 使用独立 ANGLE 和 Media Foundation，Linux 使用 GLVND 和静态 FFmpeg，Android 保留 MediaCodec。macOS 和 iOS 尚缺适配的 EGL/GLES 及视频路径，OpenHarmony 缺对应媒体与工具链接入，Web 缺浏览器宿主和异步资源路径。未声明这些目标。候选仍需 Forgejo 构建、原版游戏开机和渲染验证。
+
+Windows MSVC 已通过 17 项上游 VM 测试。原版 VM 与 runtime 静态库、适配器 core.cpp 均已编译。静态对照的 66 个 GL/EGL 调用均能在 x64 ANGLE 导出表找到。

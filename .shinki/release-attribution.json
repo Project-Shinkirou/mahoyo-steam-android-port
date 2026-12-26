@@ -1,6 +1,6 @@
 {
   "adapter_branch": "shinki",
-  "release_sequence": 1,
+  "release_sequence": 2,
   "upstream_identity": {
     "repo": "https://github.com/david419kr/mahoyo-steam-android-port",
     "ref_kind": "branch",

@@ -1,4 +1,4 @@
-// Keep the media exports in this library so there is a single Android DSO.
+// Keep the media exports in this library so there is a single core library.
 extern crate mahoyo_media;
 use std::ffi::c_void;
 
