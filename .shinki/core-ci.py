@@ -1,4 +1,4 @@
-"""Build an Android candidate using the original VM and the locked Cargo producer."""
+"""Build Android packages using the original VM and the locked Cargo producer."""
 import argparse
 import json
 import os
@@ -10,8 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    targets = ["aarch64-linux-android", "x86_64-linux-android"]
+    if sys.argv[1:] == ["--inventory"]:
+        if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+            targets = targets[:1]
+        print("targets=" + json.dumps(targets))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", required=True, choices=["aarch64-linux-android", "x86_64-linux-android"])
+    parser.add_argument("--target", required=True, choices=targets)
     parser.add_argument("--mode", required=True, choices=["standalone"])
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

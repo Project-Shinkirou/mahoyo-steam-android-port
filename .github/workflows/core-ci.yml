@@ -1,33 +1,63 @@
-name: Mahoyo Android candidate
+name: Mahoyo native packages
 on:
+  workflow_dispatch:
   pull_request:
     branches: [shinki]
     paths-ignore: ['docs/**', '**/*.md']
-  workflow_dispatch:
-    inputs:
-      target:
-        type: choice
-        description: Android target to validate
-        options: [aarch64-linux-android, x86_64-linux-android]
-        default: aarch64-linux-android
-
+  push:
+    tags: ['*-shinki-*']
 permissions:
   contents: read
-
 concurrency:
-  group: mahoyo-candidate-${{ github.event.pull_request.number || github.run_id }}
+  group: mahoyo-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  candidate:
-    if: github.repository == 'Project-Shinkirou/shinki-emu-mahoyo'
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@75a344142dff795d7978b09b820eb8bed7922f78
+  plan:
+    if: github.repository == 'Project-Shinkirou/shinki-emu-mahoyo' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    outputs:
+      targets: ${{ steps.inventory.outputs.targets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor HEAD refs/remotes/origin/shinki
+            test "$GITHUB_REF_NAME" = "0.6.17-shinki-$(jq -r .release_sequence .shinki/release-attribution.json)"
+          fi
+          python .shinki/core-ci.py --inventory >> "$GITHUB_OUTPUT"
+  stage:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.plan.outputs.targets) }}
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@556cf2803f208d3401d52eed418ab91c7135a742
     with:
-      corekit-rev: 75a344142dff795d7978b09b820eb8bed7922f78
+      corekit-rev: 556cf2803f208d3401d52eed418ab91c7135a742
       runner: ubuntu-24.04
-      target: ${{ inputs.target || 'aarch64-linux-android' }}
+      target: ${{ matrix.target }}
       platform-setup: true
-      candidate-only: true
       mode: standalone
       producer: shinki-emu-mahoyo
       plugin-id: shinki.emu.mahoyo
+      attribution: .shinki/release-attribution.json
+      upload: ${{ github.event_name != 'pull_request' }}
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    needs: [plan, stage]
+    permissions:
+      contents: write
+      actions: read
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@556cf2803f208d3401d52eed418ab91c7135a742
+    with:
+      corekit-rev: 556cf2803f208d3401d52eed418ab91c7135a742
+      plugin-id: shinki.emu.mahoyo
+      targets: ${{ needs.plan.outputs.targets }}
+      attribution: .shinki/release-attribution.json
+      artifact-pattern: standalone-shinki.emu.mahoyo-*
