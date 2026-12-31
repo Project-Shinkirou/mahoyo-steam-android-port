@@ -10,11 +10,11 @@ crate-type=["cdylib", "rlib"]
 
 [dependencies]
 swash = "=0.2.11"
-shinki-emu-sdk={git="https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit",rev="dc28addb5802cf48f99a1b5345bc10c70a90a5bb",default-features=false,features=["audio"]}
+shinki-emu-sdk={git="https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit",rev="0799e98441e2d7ae71405dd9f212df2a72a4225e",default-features=false,features=["audio"]}
 kira={version="=0.12.5",default-features=false}
 
 [target.'cfg(windows)'.dependencies]
-shinki-emu-sdk={git="https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit",rev="dc28addb5802cf48f99a1b5345bc10c70a90a5bb",default-features=false,features=["video","audio"]}
+shinki-emu-sdk={git="https://github.com/Project-Shinkirou/ShinkiEMU-CoreKit",rev="0799e98441e2d7ae71405dd9f212df2a72a4225e",default-features=false,features=["video","audio"]}
 
 [profile.dev]
 debug=0

@@ -30,7 +30,8 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             git merge-base --is-ancestor HEAD refs/remotes/origin/shinki
             git merge-base --is-ancestor 7d7ec7c0f11e0f2f6a7c6244778379d753c7c2a9 "$(jq -r .upstream_identity.commit .shinki/release-attribution.json)"
-            test "$GITHUB_REF_NAME" = "0.6.16-shinki-$(jq -r .release_sequence .shinki/release-attribution.json)"
+            version=$(jq -er '.version | strings | select(length > 0)' .shinki/release-base.json)
+            test "$GITHUB_REF_NAME" = "$version-shinki-$(jq -r .release_sequence .shinki/release-attribution.json)"
           fi
           python .shinki/core-ci.py --inventory >> "$GITHUB_OUTPUT"
   stage:
@@ -38,9 +39,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@323749bd1df7ea3bd613d2ec575493eaefe4b700
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-ci.yml@0799e98441e2d7ae71405dd9f212df2a72a4225e
     with:
-      corekit-rev: 323749bd1df7ea3bd613d2ec575493eaefe4b700
+      corekit-rev: 0799e98441e2d7ae71405dd9f212df2a72a4225e
       runner: ${{ matrix.runner }}
       target: ${{ matrix.target }}
       platform-setup: true
@@ -55,9 +56,9 @@ jobs:
     permissions:
       contents: write
       actions: read
-    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@323749bd1df7ea3bd613d2ec575493eaefe4b700
+    uses: Project-Shinkirou/ShinkiEMU-CoreKit/.github/workflows/core-publish.yml@0799e98441e2d7ae71405dd9f212df2a72a4225e
     with:
-      corekit-rev: 323749bd1df7ea3bd613d2ec575493eaefe4b700
+      corekit-rev: 0799e98441e2d7ae71405dd9f212df2a72a4225e
       plugin-id: mahoyo-steam-android-port
       targets: ${{ needs.plan.outputs.targets }}
       attribution: .shinki/release-attribution.json
